@@ -1,0 +1,164 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+html,
+body,
+#root{
+width:100%;
+min-height:100vh;
+background:#eef2f7;
+}
+
+/* CREATE POST */
+.create-post-section{
+  min-height:100vh;
+  width:100%;
+  background:#eef2f7;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:60px 20px;
+}
+
+.create-post-section h1{
+  font-size:48px;
+  font-weight:700;
+  color:#1877f2;
+  margin-bottom:35px;
+}
+
+.create-post-section form{
+  width:550px;
+  background:#fff;
+  padding:35px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.create-post-section input[type="file"]{
+  font-size:16px;
+}
+
+.create-post-section input[type="text"]{
+  width:100%;
+  padding:14px;
+  font-size:16px;
+  border:1px solid #d0d7de;
+  border-radius:10px;
+  outline:none;
+}
+
+.create-post-section input[type="text"]:focus{
+  border-color:#1877f2;
+}
+
+.create-post-section button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:#1877f2;
+  color:#fff;
+  font-size:17px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.create-post-section button:hover{
+  background:#1664d9;
+}
+/* FEED */
+
+.feed-section{
+width:100%;
+min-height:100vh;
+background:#eef2f7;
+}
+
+.feed-header{
+height:70px;
+background:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 40px;
+box-shadow:0 2px 10px rgba(0,0,0,.08);
+position:sticky;
+top:0;
+}
+
+.feed-header h1{
+color:#1877f2;
+font-size:28px;
+}
+
+.feed-header button{
+padding:10px 18px;
+border:none;
+background:#1877f2;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.feed-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:30px;
+gap:25px;
+}
+
+.post-card{
+width:450px;
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 25px rgba(0,0,0,.12);
+transition:.3s;
+}
+
+.post-card:hover{
+transform:translateY(-5px);
+}
+
+.post-card img{
+width:100%;
+height:300px;
+object-fit:cover;
+display:block;
+}
+
+.post-content{
+padding:18px;
+}
+
+.post-content p{
+font-size:18px;
+line-height:1.5;
+}
+
+@media(max-width:600px){
+
+.feed-header{
+padding:15px;
+}
+
+.post-card{
+width:95%;
+}
+
+.create-post-section form{
+width:95%;
+}
+
+}

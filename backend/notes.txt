@@ -1,0 +1,9 @@
+cloud service providers-> image kit , amazon s3 and cloudinary 
+used to convert image and videos into url or api
+
+.env file: used to store all the keys and credentials and it is not pushed on github or shared with anyone
+we have to put these in .gitignore file so it will be ignore by github 
+note: to use the variable stored in .env file we have to install dotenv package 
+
+
+yahn hum imgae ko imagekit pr upload kr he h or uska url db (mongo db) me
