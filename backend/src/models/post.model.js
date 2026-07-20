@@ -1,20 +1,53 @@
-const mongoose=require("mongoose")
+const mongoose = require("mongoose");
 
-const postSchema=new mongoose.Schema({
+const postSchema = new mongoose.Schema({
 
-  image: {
-    type: String,
-    required: true,
-  },
-  caption: {
-    type: String,
-    required: true,
-  },
+    image: {
+        type: String,
+        required: true,
+    },
+
+    caption: {
+        type: String,
+        required: true,
+    },
+
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
+
+    // Like System
+    likes: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User"
+        }
+    ],
+
+    // Comment System (abhi se add kar do)
+    comments: [
+        {
+            user: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "User"
+            },
+            text: {
+                type: String
+            },
+            createdAt: {
+                type: Date,
+                default: Date.now
+            }
+        }
+    ]
+
+}, {
+    timestamps: true
 });
-//jo post h uska schema h ye ki kese or konsa dt dtore hoga 
 
-
-const postModel=mongoose.model("post",postSchema)  //yahn post ek collection ka naam h db me jisme post ka dt store hoga 
-
+// Post Collection
+const postModel = mongoose.model("post", postSchema);
 
 module.exports = postModel;
